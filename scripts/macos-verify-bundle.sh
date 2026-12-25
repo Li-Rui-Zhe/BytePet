@@ -15,6 +15,7 @@ cd "$root"
 app="$root/src-tauri/target/$target/release/bundle/macos/BytePet.app"
 info="$app/Contents/Info.plist"
 test -d "$app"
+cmp "$root/LICENSE" "$app/Contents/Resources/LICENSE.txt"
 plutil -lint "$info"
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$info")" == com.bytepet.app ]]
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' "$info")" == true ]]

@@ -254,4 +254,4 @@ action1/
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
+BytePet 采用 [MIT 许可证](./LICENSE)。从当前源码构建的桌面应用随附完整许可文本。Windows 用户可在安装目录中打开 `LICENSE.txt`。macOS 用户可在访达中右键点击 `BytePet.app`，选择“显示包内容”，打开 `Contents/Resources/LICENSE.txt`。

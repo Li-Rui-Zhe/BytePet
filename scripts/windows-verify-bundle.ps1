@@ -14,6 +14,11 @@ $package = Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | Conv
 $version = $package.version
 $release = Join-Path $root "src-tauri/target/$Target/release"
 $binary = Join-Path $release 'bytepet.exe'
+$sourceLicense = Get-FileHash -LiteralPath (Join-Path $root 'LICENSE') -Algorithm SHA256
+$bundledLicense = Get-FileHash -LiteralPath (Join-Path $release 'LICENSE.txt') -Algorithm SHA256
+if ($sourceLicense.Hash -ne $bundledLicense.Hash) {
+    throw 'The staged Windows license differs from the repository LICENSE.'
+}
 $out = Join-Path $root 'artifacts/windows-x64'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 
