@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Li-Rui-Zhe/BytePet/releases/tag/v0.2.0"><img src="docs/assets/badge-version.svg" alt="当前版本 v0.2.0" /></a>
+  <a href="https://github.com/Li-Rui-Zhe/BytePet/releases/tag/v0.2.1"><img src="docs/assets/badge-version.svg" alt="当前版本 v0.2.1" /></a>
   <img src="docs/assets/badge-platforms.svg" alt="Windows 与 macOS，macOS 目前为实验性支持" />
   <a href="LICENSE"><img src="docs/assets/badge-license.svg" alt="MIT 开源许可" /></a>
 </p>
@@ -18,13 +18,13 @@
 <p align="center">
   <a href="#下载">下载安装</a> ·
   <a href="#配置聊天">开启聊天</a> ·
-  <a href="docs/releases/v0.2.0.md">版本变化</a> ·
+  <a href="docs/releases/v0.2.1.md">版本变化</a> ·
   <a href="https://github.com/Li-Rui-Zhe/BytePet/issues">反馈问题</a>
 </p>
 
 BytePet 是一个基于 Tauri 2、React 和 Rust 构建的桌面 AI 桌宠。它支持可导入 PNG 序列帧角色、独立人物档案、AI 聊天（默认 DeepSeek，支持高级自定义接口）、主题颜色切换、托盘菜单和本地数据持久化。
 
-> 下文功能与教程对应 v0.2.0。源码推送不等于安装包已发布，请以对应标签的 Release 附件为准；main 可能包含尚未发布的后续改动。
+> 下文功能与教程对应 v0.2.1。源码推送不等于安装包已发布，请以对应标签的 Release 附件为准；main 可能包含尚未发布的后续改动。
 
 ## 陪你待一会儿
 
@@ -51,21 +51,21 @@ BytePet 是一个基于 Tauri 2、React 和 Rust 构建的桌面 AI 桌宠。它
 
 最新版本可以在 GitHub Releases 下载：
 
-[下载 BytePet v0.2.0](https://github.com/Li-Rui-Zhe/BytePet/releases/tag/v0.2.0)
+[下载 BytePet v0.2.1](https://github.com/Li-Rui-Zhe/BytePet/releases/tag/v0.2.1)
 
 当前版本提供：
 
-- Windows：`BytePet_0.2.0_x64-setup.exe`
-- macOS Apple Silicon 实验包：`BytePet_0.2.0_arm64.dmg`
-- macOS Intel 实验包：`BytePet_0.2.0_x86_64.dmg`
+- Windows：`BytePet_0.2.1_x64-setup.exe`
+- macOS Apple Silicon 实验包：`BytePet_0.2.1_arm64.dmg`
+- macOS Intel 实验包：`BytePet_0.2.1_x86_64.dmg`
 
-Release 只提供上述三个推荐安装包及校验文件，按自己的系统和芯片选择一个即可。MSI 与 Mac `.app.zip` 作为备用保留在 [GitHub Actions 构建产物](https://github.com/Li-Rui-Zhe/BytePet/actions/workflows/build-macos.yml)中，Artifacts 通常保留 14 天。
+Release 只提供上述三个推荐安装包及 [SHA256SUMS.txt](https://github.com/Li-Rui-Zhe/BytePet/releases/download/v0.2.1/SHA256SUMS.txt)，按自己的系统和芯片选择一个即可。MSI 与 Mac `.app.zip` 作为备用保留在 [GitHub Actions 构建产物](https://github.com/Li-Rui-Zhe/BytePet/actions/workflows/build-macos.yml)中，Artifacts 通常保留 14 天。
 
 macOS 为实验性支持，未完成全面实机验收和 Apple 公证。首次打开可能出现安全提示；应先确认来源，再按 [Apple 官方说明](https://support.apple.com/en-us/102445) 操作，不要全局关闭系统安全保护。
 
 ### 当前开发版的 Windows / macOS 构建
 
-当前开发分支按 macOS 13.3+ 适配，Intel 与 Apple Silicon 分别原生构建，包含透明窗口、菜单栏托盘、Retina／Dock 可用区域处理和系统钥匙串存储。macOS 实机验收仍须在首轮 Actions 构建后完成，不能仅凭 Windows 测试宣称全部通过。
+当前开发分支按 macOS 13.3+ 适配，Intel 与 Apple Silicon 分别打包，包含透明窗口、菜单栏托盘、Retina／Dock 可用区域处理和系统钥匙串存储。两个架构均已完成启动检查。托盘交互、桌面位置和钥匙串授权仍需实机验收。
 
 GitHub Actions 的 `Build Desktop (Windows & macOS)` 支持推送 main 自动构建、手动运行和版本标签触发，一次并行构建 Windows x64、Mac Intel 和 Mac Apple Silicon。Artifacts 保留 EXE / MSI、DMG / `.app.zip` 全套产物；Release 仅发布 EXE、两种 DMG 和对应的校验文件。其他开发分支推送不触发打包。只有版本标签构建全部成功后才自动发布同名 Release；main 和手动构建只生成 Artifacts。Windows 包尚未代码签名；Mac 使用 ad-hoc 临时签名，未做 Developer ID 签名与 Apple 公证。不需要将 DeepSeek Key 加入构建配置。
 
@@ -73,7 +73,7 @@ GitHub Actions 的 `Build Desktop (Windows & macOS)` 支持推送 main 自动构
 
 本次功能收敛、安全修复与跨平台适配内容见 [2026-10-25 更新说明](docs/main更新说明-2026-10-25.md)。
 
-本次版本相对旧版的完整对比见 [v0.2.0 发布说明](docs/releases/v0.2.0.md)。
+本次维护更新见 [v0.2.1 发布说明](docs/releases/v0.2.1.md)。
 
 ## 皮肤素材
 
