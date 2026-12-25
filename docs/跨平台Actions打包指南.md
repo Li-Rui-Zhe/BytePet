@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Windows x64 | windows-2022，原生 MSVC | EXE（推荐）和 MSI（备用，二选一安装） |
 | Mac Intel | macos-15-intel | x86_64 DMG 和 app.zip |
-| Mac Apple Silicon | macos-15 | arm64 DMG 和 app.zip |
+| Mac Apple Silicon | macos-26 | arm64 DMG 和 app.zip |
 
 每份 Artifact 都包含 `SHA256SUMS.txt`，保留 14 天。Mac 最低系统为 13.3。Windows 当前验证目标是 Windows 10 / 11 x64，未提供 Windows ARM64 原生包，也不承诺旧版 Windows 兼容。
 
@@ -21,7 +21,7 @@
 3. 如需重试或构建其他分支，使用 **Run workflow** 选择目标分支运行；main 已自动启动时，不必再手动重复触发。
 4. 等三个任务全部成功，在该次运行页面底部下载对应的 Artifacts。
 
-main 的 push 自动触发打包，其他开发分支 push / pull request 不触发。推送 `v*` 标签也会触发，标签必须精确等于 `v` 加项目版本号。目前 package.json、Cargo.toml 和 tauri.conf.json 都是 `0.2.0`；Cargo.lock 的项目条目也必须一致。构建不会自动递增版本。以后发新版先同步版本和锁文件、补充 `docs/releases/v版本号.md`，再创建新的、不重复的版本标签。同一分支重复推送会取消此前尚未完成的同分支构建。
+main 的 push 自动触发打包，其他开发分支 push / pull request 不触发。推送 `v*` 标签也会触发，标签必须精确等于 `v` 加项目版本号。目前 package.json、Cargo.toml 和 tauri.conf.json 都是 `0.2.1`；Cargo.lock 的项目条目也必须一致。构建不会自动递增版本。以后发新版先同步版本和锁文件、补充 `docs/releases/v版本号.md`，再创建新的、不重复的版本标签。同一分支重复推送会取消此前尚未完成的同分支构建。
 
 手动入口受 GitHub 默认分支的 workflow 存在性限制，详见 [GitHub 手动运行说明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)。为保留已有 workflow 的文件身份，本流程文件仍叫 `.github/workflows/build-macos.yml`，网页显示名已经改为跨平台名称；不要再新建同内容 workflow，避免重复打包。
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "BytePet",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "com.bytepet.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -35,6 +35,8 @@
   },
   "bundle": {
     "active": true,
+    "publisher": "Li-Rui-Zhe",
+    "copyright": "Copyright 2026 Li-Rui-Zhe",
     "targets": "all",
     "resources": {
       "../LICENSE": "LICENSE.txt"

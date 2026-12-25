@@ -79,7 +79,7 @@ GitHub Actions 的 `Build Desktop (Windows & macOS)` 支持推送 main 自动构
 
 也可以在 GitHub Releases 下载：
 
-[下载 BytePet v0.1.0](https://github.com/hub12345666/BytePet/releases/tag/v0.1.0)
+[下载 BytePet v0.1.0](https://github.com/Li-Rui-Zhe/BytePet/releases/tag/v0.1.0)
 
 当前版本提供一些作者本人提供的素材
 
@@ -116,7 +116,7 @@ DeepSeek 接口与模型参考：[官方文档](https://api-docs.deepseek.com/)�
 
 自定义接口的地址、模型名称和 API Key 由用户自行填写与验证。项目维护通用的请求发送、流式解析和错误处理逻辑，不逐家适配其他厂商的原生协议，也不承诺所有兼容服务或模型始终可用。服务地址或模型名称变化时，通常可通过修改配置解决；特殊参数、鉴权方式或协议差异则可能无法直接接入。
 
-**虽然不逐家适配，仍然欢迎提交 [Issue](https://github.com/hub12345666/BytePet/issues) 或反馈使用体验和兼容性问题。** 反馈时请提供服务商与模型名称、复现步骤，以及经过脱敏的错误信息。我们会根据问题的通用性、影响范围和维护成本评估改进，但不保证为每个服务提供单独适配。请勿在反馈中公开 API Key、完整聊天记录或其他敏感信息。
+**虽然不逐家适配，仍然欢迎提交 [Issue](https://github.com/Li-Rui-Zhe/BytePet/issues) 或反馈使用体验和兼容性问题。** 反馈时请提供服务商与模型名称、复现步骤，以及经过脱敏的错误信息。我们会根据问题的通用性、影响范围和维护成本评估改进，但不保证为每个服务提供单独适配。请勿在反馈中公开 API Key、完整聊天记录或其他敏感信息。
 
 ## 技术栈
 
@@ -184,9 +184,10 @@ pnpm check:desktop
 
 ```bash
 pnpm run tauri build
+# 在 Mac 上制作双架构 DMG 和 Windows x64 EXE，见下方指南
 ```
 
-打包产物通常位于：
+[本地备用打包与校验](docs/local-release.md) · 常规构建产物通常位于：
 
 ```text
 src-tauri/target/release/bundle/

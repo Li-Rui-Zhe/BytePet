@@ -2,6 +2,12 @@ name: Build Desktop (Windows & macOS)
 
 on:
   workflow_dispatch:
+    inputs:
+      arm_runner:
+        description: Apple Silicon runner
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
   push:
     branches:
       - main
@@ -81,9 +87,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.2
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.1.0
@@ -174,7 +178,7 @@ jobs:
           - label: macOS Apple Silicon
             target: aarch64-apple-darwin
             arch: arm64
-            runner: macos-15
+            runner: ${{ inputs.arm_runner || 'macos-26' }}
 
     env:
       CARGO_TERM_COLOR: always
@@ -188,9 +192,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.2
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.1.0
