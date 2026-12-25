@@ -36,16 +36,16 @@ afterEach(() => {
   }
 });
 describe('release packages', () => {
-  it('verifies all six packages but publishes only three primary installers and their checksums', () => {
+  it('verifies all six packages but publishes only three primary installers', () => {
     const root = fixture();
     const result = prepareReleaseAssets(root);
     expect(result.verifiedPackages).toBe(6);
     expect(result.packages).toBe(3);
     expect(fs.readdirSync(result.output).sort()).toEqual([
       'BytePet_0.2.0_arm64.dmg', 'BytePet_0.2.0_x64-setup.exe',
-      'BytePet_0.2.0_x86_64.dmg', 'SHA256SUMS.txt',
+      'BytePet_0.2.0_x86_64.dmg',
     ].sort());
-    const manifest = fs.readFileSync(resolve(result.output, 'SHA256SUMS.txt'), 'utf8').trim();
+    const manifest = fs.readFileSync(resolve(root, 'artifacts/SHA256SUMS.txt'), 'utf8').trim();
     expect(manifest.split('\n')).toHaveLength(3);
     expect(manifest).not.toMatch(/\.msi|\.app\.zip/);
     expect(() => prepareReleaseAssets(root)).toThrow('previous output');

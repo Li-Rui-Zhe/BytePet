@@ -38,7 +38,7 @@ export function prepareReleaseAssets(root = process.cwd()) {
   assert.ok(!fs.existsSync(output), 'Refusing to mix release assets with a previous output');
   fs.mkdirSync(output);
   for (const asset of published) fs.copyFileSync(asset.path, resolve(output, asset.name));
-  fs.writeFileSync(resolve(output, 'SHA256SUMS.txt'), published.map(({ hash, name }) => `${hash}  ${name}\n`).join(''));
+  fs.writeFileSync(resolve(root, 'artifacts', 'SHA256SUMS.txt'), published.map(({ hash, name }) => `${hash}  ${name}\n`).join(''));
   return { version, verifiedPackages: verified.length, packages: published.length, output };
 }
 

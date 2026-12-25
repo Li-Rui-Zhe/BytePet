@@ -59,7 +59,7 @@ BytePet 是一个基于 Tauri 2、React 和 Rust 构建的桌面 AI 桌宠。它
 - macOS Apple Silicon 实验包：`BytePet_0.2.1_arm64.dmg`
 - macOS Intel 实验包：`BytePet_0.2.1_x86_64.dmg`
 
-Release 只提供上述三个推荐安装包及 [SHA256SUMS.txt](https://github.com/Li-Rui-Zhe/BytePet/releases/download/v0.2.1/SHA256SUMS.txt)，按自己的系统和芯片选择一个即可。MSI 与 Mac `.app.zip` 作为备用保留在 [GitHub Actions 构建产物](https://github.com/Li-Rui-Zhe/BytePet/actions/workflows/build-macos.yml)中，Artifacts 通常保留 14 天。
+按自己的系统和芯片选择一个安装包即可。MSI 与 Mac `.app.zip` 作为备用保留在 [GitHub Actions 构建产物](https://github.com/Li-Rui-Zhe/BytePet/actions/workflows/build-macos.yml)中，Artifacts 通常保留 14 天。
 
 macOS 为实验性支持，未完成全面实机验收和 Apple 公证。首次打开可能出现安全提示；应先确认来源，再按 [Apple 官方说明](https://support.apple.com/en-us/102445) 操作，不要全局关闭系统安全保护。
 
@@ -67,7 +67,7 @@ macOS 为实验性支持，未完成全面实机验收和 Apple 公证。首次�
 
 当前开发分支按 macOS 13.3+ 适配，Intel 与 Apple Silicon 分别打包，包含透明窗口、菜单栏托盘、Retina／Dock 可用区域处理和系统钥匙串存储。两个架构均已完成启动检查。托盘交互、桌面位置和钥匙串授权仍需实机验收。
 
-GitHub Actions 的 `Build Desktop (Windows & macOS)` 支持推送 main 自动构建、手动运行和版本标签触发，一次并行构建 Windows x64、Mac Intel 和 Mac Apple Silicon。Artifacts 保留 EXE / MSI、DMG / `.app.zip` 全套产物；Release 仅发布 EXE、两种 DMG 和对应的校验文件。其他开发分支推送不触发打包。只有版本标签构建全部成功后才自动发布同名 Release；main 和手动构建只生成 Artifacts。Windows 包尚未代码签名；Mac 使用 ad-hoc 临时签名，未做 Developer ID 签名与 Apple 公证。不需要将 DeepSeek Key 加入构建配置。
+GitHub Actions 的 `Build Desktop (Windows & macOS)` 支持推送 main 自动构建、手动运行和版本标签触发，一次并行构建 Windows x64、Mac Intel 和 Mac Apple Silicon。Artifacts 保留 EXE / MSI、DMG / `.app.zip` 全套产物；发布前会核对 SHA-256，Release 仅提供一个 EXE 和两个 DMG。其他开发分支推送不触发打包。只有版本标签构建全部成功后才自动发布同名 Release；main 和手动构建只生成 Artifacts。Windows 包尚未代码签名；Mac 使用 ad-hoc 临时签名，未做 Developer ID 签名与 Apple 公证。不需要将 DeepSeek Key 加入构建配置。
 
 详细步骤见 [跨平台 Actions 打包指南](docs/跨平台Actions打包指南.md)；Mac 适配细节见 [macOS 兼容与 Actions 打包指南](docs/macOS兼容与Actions打包指南.md)。
 
